@@ -53,8 +53,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="v3: strict plus color aliases, skin/eco leather, jeans->denim",
     )
+    parser.add_argument(
+        "--material-scope",
+        action="store_true",
+        help="v4: strict plus materials only in title or composition lines",
+    )
     args = parser.parse_args(argv)
-    if args.canonical:
+    if args.material_scope:
+        args.strict = True
+        args.out_dir = ROOT / "submissions" / "gazetteer_v4"
+    elif args.canonical:
         args.out_dir = ROOT / "submissions" / "gazetteer_v3"
     elif args.strict:
         args.out_dir = ROOT / "submissions" / "gazetteer_v2"
@@ -70,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
                     row.description,
                     strict=args.strict,
                     canonical=args.canonical,
+                    material_scope=args.material_scope,
                 )
             ),
         }
@@ -79,7 +88,10 @@ def main(argv: list[str] | None = None) -> int:
     validate_submission(submission, test, vocabs)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    if args.canonical:
+    if args.material_scope:
+        file_name = "submission.csv"
+        upload_name = "submission_v4.csv"
+    elif args.canonical:
         file_name = "submission.csv"
         upload_name = "submission_v3.csv"
     elif args.strict:
@@ -98,12 +110,17 @@ def main(argv: list[str] | None = None) -> int:
         submission[list(SLOTS)].map(json.loads).map(bool).any(axis=1).eq(False).sum()
     )
     meta = {
-        "experiment": "gazetteer_v3" if args.canonical else ("gazetteer_v2" if args.strict else EXPERIMENT),
+        "experiment": (
+            "gazetteer_v4"
+            if args.material_scope
+            else ("gazetteer_v3" if args.canonical else ("gazetteer_v2" if args.strict else EXPERIMENT))
+        ),
         "created_at": datetime.now(timezone.utc).isoformat(),
         "package_version": __version__,
         "seed": args.seed,
         "strict": args.strict or args.canonical,
         "canonical": args.canonical,
+        "material_scope": args.material_scope,
         "matcher": MATCHER_RULE,
         "n_rows": len(submission),
         "submission_path": str(sub_path.relative_to(ROOT)),

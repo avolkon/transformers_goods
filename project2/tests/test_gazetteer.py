@@ -74,6 +74,36 @@ def test_strict_drops_false_sizes_and_materials():
     assert gazetteer.extract("Топ мини - M", "", strict=True)["size"] == ["M"]
 
 
+def test_material_scope_drops_marketing_keeps_composition():
+    vocabs = {
+        "colors": ["Серый"],
+        "materials": ["Хлопок", "Кожа", "Трикотаж", "Деним"],
+        "length": ["Мини"],
+        "size": ["M"],
+    }
+    g = Gazetteer(vocabs)
+    loose = g.extract("Джемпер", "трикотажный полотна на основе шерсти", strict=True)
+    assert "Трикотаж" in loose["materials"]
+    scoped = g.extract(
+        "Джемпер",
+        "трикотажный полотна на основе шерсти",
+        strict=True,
+        material_scope=True,
+    )
+    assert scoped["materials"] == []
+    title_mat = g.extract("хлопковая майка", "", strict=True, material_scope=True)
+    assert title_mat["materials"] == ["Хлопок"]
+    comp = g.extract("Брюки", "Состав: 100% хлопок", strict=True, material_scope=True)
+    assert comp["materials"] == ["Хлопок"]
+    skin = g.extract(
+        "Майка",
+        "устраняет на коже микробов",
+        strict=True,
+        material_scope=True,
+    )
+    assert skin["materials"] == []
+
+
 def test_canonical_aliases_and_false_materials():
     gazetteer = Gazetteer(
         {

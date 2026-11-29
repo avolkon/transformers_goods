@@ -30,6 +30,8 @@ _ONE_SIZE = re.compile(r"(?<!\w)one[\s\-]*size(?!\w)")
 _SIZE_CUE = re.compile(r"(?<!\w)(?:размеры|размер|sizes|size|р\s*-\s*р|р\s*р)(?!\w)")
 _LETTER_CONTEXT = re.compile(r"(?:размер\w*|sizes|size|[-–—/(,:])\s*$", re.IGNORECASE)
 _GRID_SETKA = re.compile(r"(?:размерн\w*|широк\w*)\s+$", re.IGNORECASE)
+_COMPOSITION_MARK = re.compile(r"\d+\s*%|(?:^|[\s(,;])(?:п/э|эластан)\b")
+_COMPOSITION_HEAD = re.compile(r"(?<!\w)состав\w*[:;]")
 
 MATCHER_RULE = {
     "fields": ["title", "description"],
@@ -49,6 +51,7 @@ MATCHER_RULE = {
         "size_grid_is_not_setka": True,
         "barhatistyj_is_not_velvet": True,
     },
+    "material_scope": "title or composition window with percent / состав",
 }
 
 
@@ -136,16 +139,21 @@ class Gazetteer:
         *,
         strict: bool = False,
         canonical: bool = False,
+        material_scope: bool = False,
     ) -> dict[str, list[str]]:
         title_norm = normalize_text(title)
-        text = normalize_text(f"{title or ''} {description or ''}")
+        desc_norm = normalize_text(description)
+        text = f"{title_norm} {desc_norm}".strip() if desc_norm else title_norm
+        title_len = len(title_norm)
         found = {
             "colors": self._scan(self._colors, text),
-            "materials": self._scan(self._materials, text),
+            "materials": self._scan_materials_scoped(text, title_len, self._materials)
+            if material_scope
+            else self._scan(self._materials, text),
             "length": self._scan(self._lengths, text),
             "size": self._sizes(text),
         }
-        if strict or canonical:
+        if strict or canonical or material_scope:
             found["size"] = self._strict_sizes(text, found["size"])
             found["materials"] = self._strict_materials(text, found["materials"])
         if canonical:
@@ -192,6 +200,20 @@ class Gazetteer:
             (match.start(), match.end(), label)
             for pattern, label in patterns
             for match in pattern.finditer(text)
+        ]
+        return _resolve(matches)
+
+    @staticmethod
+    def _scan_materials_scoped(
+        text: str,
+        title_len: int,
+        patterns: list[tuple[re.Pattern[str], str]],
+    ) -> list[str]:
+        matches = [
+            (match.start(), match.end(), label)
+            for pattern, label in patterns
+            for match in pattern.finditer(text)
+            if _material_span_ok(text, title_len, match.start(), match.end())
         ]
         return _resolve(matches)
 
@@ -252,6 +274,22 @@ class Gazetteer:
     def _in_vocab_order(self, slot: str, labels: list[str]) -> list[str]:
         unique = [label for label in dict.fromkeys(labels) if label in self.order[slot]]
         return sorted(unique, key=self.order[slot].__getitem__)
+
+
+def _material_span_ok(text: str, title_len: int, start: int, end: int) -> bool:
+    if title_len and start < title_len:
+        return True
+    window = text[max(0, start - 56) : min(len(text), end + 40)]
+    if _COMPOSITION_MARK.search(window):
+        return True
+    if _COMPOSITION_HEAD.search(text[max(0, start - 28) : start]):
+        return True
+    before = text[max(0, start - 20) : start]
+    if before.rstrip().endswith("("):
+        return True
+    if re.search(r"\(\s*\d+\s*%", before):
+        return True
+    return False
 
 
 def _letter_has_size_context(text: str, letter: str) -> bool:
