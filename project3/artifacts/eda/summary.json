@@ -1,0 +1,119 @@
+{
+  "n_catalog": 35247,
+  "missing": {
+    "product_id": 0.0,
+    "title": 0.0,
+    "description": 0.4181,
+    "shop_name": 0.0,
+    "subject": 0.0,
+    "category": 0.0441,
+    "color": 0.0,
+    "length": 0.0,
+    "material": 0.0,
+    "price": 0.0,
+    "first_photo_url": 0.0
+  },
+  "query_stats": {
+    "train": {
+      "mean": 2.3620689655172415,
+      "median": 2.0,
+      "p95": 4.0,
+      "max": 5.0,
+      "plot": "query_len_train.png"
+    },
+    "test": {
+      "mean": 2.2262773722627736,
+      "median": 2.0,
+      "p95": 4.0,
+      "max": 4.0,
+      "plot": "query_len_test.png"
+    }
+  },
+  "length_stats": {
+    "title": {
+      "mean": 3.6121939455840213,
+      "median": 3.0,
+      "p95": 7.0,
+      "max": 16.0,
+      "plot": "title_len.png"
+    },
+    "description": {
+      "mean": 24.10182426873209,
+      "median": 8.0,
+      "p95": 103.0,
+      "max": 366.0,
+      "plot": "desc_len.png"
+    },
+    "attrs": {
+      "mean": 0.23860186682554543,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 10.0,
+      "plot": "attr_count.png"
+    }
+  },
+  "rel_stats": {
+    "mean": 7.0,
+    "median": 8.0,
+    "p95": 10.0,
+    "max": 10.0,
+    "plot": "rel_per_query.png",
+    "share_lt_10": 0.6379310344827587,
+    "share_eq_10": 0.3620689655172414
+  },
+  "price_stats": {
+    "na_rate": 0.0,
+    "median": 12999.0,
+    "p95": 53200.0,
+    "iqr_high": 43350.75,
+    "n_iqr_outliers": 2643,
+    "decision": "price not used in stage-1 ranker; clip/log only if LTR includes it"
+  },
+  "json_stats": {
+    "color": {
+      "empty_or_list_empty": 0.8493205095469117,
+      "ok_list": 0.1506794904530882,
+      "broken": 0.0,
+      "n": 35247
+    },
+    "length": {
+      "empty_or_list_empty": 0.9357108406389196,
+      "ok_list": 0.06428915936108037,
+      "broken": 0.0,
+      "n": 35247
+    },
+    "material": {
+      "empty_or_list_empty": 0.9978721593327091,
+      "ok_list": 0.0021278406672908335,
+      "broken": 0.0,
+      "n": 35247
+    }
+  },
+  "lemma_gain": {
+    "title": {
+      "corr_raw": 0.8594545166176167,
+      "corr_lemma": 0.8811004883746871,
+      "delta": 0.021645971757070392
+    },
+    "description": {
+      "corr_raw": 0.8193632545764188,
+      "corr_lemma": 0.8277685907815854,
+      "delta": 0.008405336205166591
+    },
+    "attrs": {
+      "corr_raw": 0.25172495719718624,
+      "corr_lemma": 0.37235115123913953,
+      "delta": 0.1206261940419533
+    },
+    "subject": {
+      "corr_raw": 0.44317710827523654,
+      "corr_lemma": 0.8457614885931092,
+      "delta": 0.40258438031787264
+    }
+  },
+  "stop_candidates": [
+    "с",
+    "на",
+    "в"
+  ]
+}

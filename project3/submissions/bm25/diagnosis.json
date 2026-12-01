@@ -1,0 +1,596 @@
+{
+  "public_lb": 0.39746,
+  "train_full_doc_ndcg": {
+    "name": "full",
+    "ndcg@10": 0.4126,
+    "recall@10": 0.4136,
+    "recall@50": 0.6834,
+    "recall@100": 0.7667,
+    "n_queries": 58,
+    "ndcg_zero": 16,
+    "ndcg_lt_0.2": 21
+  },
+  "field_ablation": [
+    {
+      "name": "title",
+      "ndcg@10": 0.426,
+      "recall@10": 0.4087,
+      "recall@50": 0.6204,
+      "recall@100": 0.6916,
+      "n_queries": 58,
+      "ndcg_zero": 11,
+      "ndcg_lt_0.2": 15
+    },
+    {
+      "name": "title+subject",
+      "ndcg@10": 0.4308,
+      "recall@10": 0.4124,
+      "recall@50": 0.627,
+      "recall@100": 0.6817,
+      "n_queries": 58,
+      "ndcg_zero": 12,
+      "ndcg_lt_0.2": 17
+    },
+    {
+      "name": "title+desc",
+      "ndcg@10": 0.389,
+      "recall@10": 0.3971,
+      "recall@50": 0.7068,
+      "recall@100": 0.7494,
+      "n_queries": 58,
+      "ndcg_zero": 15,
+      "ndcg_lt_0.2": 23
+    },
+    {
+      "name": "full",
+      "ndcg@10": 0.4126,
+      "recall@10": 0.4136,
+      "recall@50": 0.6834,
+      "recall@100": 0.7667,
+      "n_queries": 58,
+      "ndcg_zero": 16,
+      "ndcg_lt_0.2": 21
+    },
+    {
+      "name": "title_x3+rest",
+      "ndcg@10": 0.4673,
+      "recall@10": 0.4726,
+      "recall@50": 0.7107,
+      "recall@100": 0.7944,
+      "n_queries": 58,
+      "ndcg_zero": 9,
+      "ndcg_lt_0.2": 18
+    }
+  ],
+  "catalog_text_stats": {
+    "title_tokens_median": 3.0,
+    "desc_tokens_median": 8.0,
+    "full_doc_tokens_median": 14.0,
+    "desc_empty": 14736,
+    "title_empty": 0
+  },
+  "queries_with_tokens_absent_from_rel_titles": [
+    {
+      "query": "жакет из эко-кожи",
+      "tokens_not_in_rel_titles": [
+        "из",
+        "кожи",
+        "эко"
+      ],
+      "n_rel": 1
+    },
+    {
+      "query": "платье на выпускной",
+      "tokens_not_in_rel_titles": [
+        "выпускной"
+      ],
+      "n_rel": 7
+    },
+    {
+      "query": "золотой браслет",
+      "tokens_not_in_rel_titles": [
+        "золотой"
+      ],
+      "n_rel": 1
+    },
+    {
+      "query": "колье с жемчугом",
+      "tokens_not_in_rel_titles": [
+        "жемчугом"
+      ],
+      "n_rel": 10
+    },
+    {
+      "query": "черный корсет",
+      "tokens_not_in_rel_titles": [
+        "черный"
+      ],
+      "n_rel": 5
+    },
+    {
+      "query": "замшевая куртка",
+      "tokens_not_in_rel_titles": [
+        "замшевая"
+      ],
+      "n_rel": 3
+    },
+    {
+      "query": "винтажная брошь",
+      "tokens_not_in_rel_titles": [
+        "винтажная"
+      ],
+      "n_rel": 7
+    },
+    {
+      "query": "рыжий ремень",
+      "tokens_not_in_rel_titles": [
+        "рыжий"
+      ],
+      "n_rel": 1
+    },
+    {
+      "query": "юбка солнце",
+      "tokens_not_in_rel_titles": [
+        "солнце"
+      ],
+      "n_rel": 5
+    },
+    {
+      "query": "нарядный комбинезон",
+      "tokens_not_in_rel_titles": [
+        "нарядный"
+      ],
+      "n_rel": 4
+    },
+    {
+      "query": "голубое пальто",
+      "tokens_not_in_rel_titles": [
+        "голубое"
+      ],
+      "n_rel": 2
+    },
+    {
+      "query": "костюм в отпуск",
+      "tokens_not_in_rel_titles": [
+        "в",
+        "отпуск"
+      ],
+      "n_rel": 7
+    },
+    {
+      "query": "лифчик кружевной",
+      "tokens_not_in_rel_titles": [
+        "кружевной",
+        "лифчик"
+      ],
+      "n_rel": 8
+    },
+    {
+      "query": "спортивные брюки на каждый день",
+      "tokens_not_in_rel_titles": [
+        "день",
+        "каждый",
+        "на"
+      ],
+      "n_rel": 5
+    },
+    {
+      "query": "желтое мини-платье",
+      "tokens_not_in_rel_titles": [
+        "мини"
+      ],
+      "n_rel": 4
+    },
+    {
+      "query": "костюм в полоску",
+      "tokens_not_in_rel_titles": [
+        "в",
+        "полоску"
+      ],
+      "n_rel": 1
+    },
+    {
+      "query": "босоножки на свадьбу",
+      "tokens_not_in_rel_titles": [
+        "свадьбу"
+      ],
+      "n_rel": 10
+    },
+    {
+      "query": "коричневый брючный костюм",
+      "tokens_not_in_rel_titles": [
+        "брючный"
+      ],
+      "n_rel": 9
+    },
+    {
+      "query": "серое пальто на осень",
+      "tokens_not_in_rel_titles": [
+        "на",
+        "осень"
+      ],
+      "n_rel": 9
+    },
+    {
+      "query": "черный классический жакет",
+      "tokens_not_in_rel_titles": [
+        "классический"
+      ],
+      "n_rel": 7
+    },
+    {
+      "query": "платье на свадьбу подруги",
+      "tokens_not_in_rel_titles": [
+        "подруги",
+        "свадьбу"
+      ],
+      "n_rel": 4
+    },
+    {
+      "query": "ветровка на весну",
+      "tokens_not_in_rel_titles": [
+        "весну",
+        "на"
+      ],
+      "n_rel": 9
+    },
+    {
+      "query": "топ бохо",
+      "tokens_not_in_rel_titles": [
+        "бохо"
+      ],
+      "n_rel": 7
+    },
+    {
+      "query": "белье",
+      "tokens_not_in_rel_titles": [
+        "белье"
+      ],
+      "n_rel": 10
+    },
+    {
+      "query": "голубая юбка",
+      "tokens_not_in_rel_titles": [
+        "голубая"
+      ],
+      "n_rel": 10
+    },
+    {
+      "query": "модный тренч",
+      "tokens_not_in_rel_titles": [
+        "модный"
+      ],
+      "n_rel": 10
+    },
+    {
+      "query": "бюстгальтер пуш-ап",
+      "tokens_not_in_rel_titles": [
+        "ап",
+        "пуш"
+      ],
+      "n_rel": 6
+    },
+    {
+      "query": "нарядный клатч",
+      "tokens_not_in_rel_titles": [
+        "нарядный"
+      ],
+      "n_rel": 2
+    }
+  ],
+  "n_queries_morph_gap": 28,
+  "worst_queries": [
+    {
+      "id": "069a5019e9d6ce6f",
+      "query": "платье на выпускной",
+      "n_rel": 7,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 182,
+      "n_rel_outside_top10": 7,
+      "q_tokens": [
+        "платье",
+        "на",
+        "выпускной"
+      ]
+    },
+    {
+      "id": "11165d970563ffad",
+      "query": "колье с жемчугом",
+      "n_rel": 10,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 11,
+      "n_rel_outside_top10": 10,
+      "q_tokens": [
+        "колье",
+        "с",
+        "жемчугом"
+      ]
+    },
+    {
+      "id": "2608e282ead0c023",
+      "query": "замшевая куртка",
+      "n_rel": 3,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 44,
+      "n_rel_outside_top10": 3,
+      "q_tokens": [
+        "замшевая",
+        "куртка"
+      ]
+    },
+    {
+      "id": "39323ec2939484fc",
+      "query": "винтажная брошь",
+      "n_rel": 7,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 12,
+      "n_rel_outside_top10": 7,
+      "q_tokens": [
+        "винтажная",
+        "брошь"
+      ]
+    },
+    {
+      "id": "409b348c01872e98",
+      "query": "рыжий ремень",
+      "n_rel": 1,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 79,
+      "n_rel_outside_top10": 1,
+      "q_tokens": [
+        "рыжий",
+        "ремень"
+      ]
+    },
+    {
+      "id": "4b5af0f6a07d0971",
+      "query": "юбка солнце",
+      "n_rel": 5,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 16,
+      "n_rel_outside_top10": 5,
+      "q_tokens": [
+        "юбка",
+        "солнце"
+      ]
+    },
+    {
+      "id": "5058c521e2ee5f7e",
+      "query": "нарядный комбинезон",
+      "n_rel": 4,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 20,
+      "n_rel_outside_top10": 4,
+      "q_tokens": [
+        "нарядный",
+        "комбинезон"
+      ]
+    },
+    {
+      "id": "813b8043fead5aec",
+      "query": "костюм в отпуск",
+      "n_rel": 7,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 11,
+      "n_rel_outside_top10": 7,
+      "q_tokens": [
+        "костюм",
+        "в",
+        "отпуск"
+      ]
+    },
+    {
+      "id": "8e25d8024c0428ea",
+      "query": "лифчик кружевной",
+      "n_rel": 8,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": -1,
+      "n_rel_outside_top10": 8,
+      "q_tokens": [
+        "лифчик",
+        "кружевной"
+      ]
+    },
+    {
+      "id": "93a360117cc27d66",
+      "query": "спортивные брюки на каждый день",
+      "n_rel": 5,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 25,
+      "n_rel_outside_top10": 5,
+      "q_tokens": [
+        "спортивные",
+        "брюки",
+        "на",
+        "каждый",
+        "день"
+      ]
+    },
+    {
+      "id": "fe7d580420d5113e",
+      "query": "сумка багет",
+      "n_rel": 10,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 35,
+      "n_rel_outside_top10": 10,
+      "q_tokens": [
+        "сумка",
+        "багет"
+      ]
+    },
+    {
+      "id": "fa38e71e995be571",
+      "query": "нарядный клатч",
+      "n_rel": 2,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 13,
+      "n_rel_outside_top10": 2,
+      "q_tokens": [
+        "нарядный",
+        "клатч"
+      ]
+    },
+    {
+      "id": "dc09f4854533eef1",
+      "query": "белье",
+      "n_rel": 10,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 63,
+      "n_rel_outside_top10": 10,
+      "q_tokens": [
+        "белье"
+      ]
+    },
+    {
+      "id": "d9419984e5757df1",
+      "query": "топ бохо",
+      "n_rel": 7,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 11,
+      "n_rel_outside_top10": 7,
+      "q_tokens": [
+        "топ",
+        "бохо"
+      ]
+    },
+    {
+      "id": "bf05409ffcaf25c1",
+      "query": "костюм в полоску",
+      "n_rel": 1,
+      "ndcg@10": 0.0,
+      "hits@10": 0,
+      "min_rank_rel": 11,
+      "n_rel_outside_top10": 1,
+      "q_tokens": [
+        "костюм",
+        "в",
+        "полоску"
+      ]
+    }
+  ],
+  "best_queries": [
+    {
+      "id": "963ca5af5f94cb87",
+      "query": "желтое мини-платье",
+      "n_rel": 4,
+      "ndcg@10": 0.8319,
+      "hits@10": 3,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 1,
+      "q_tokens": [
+        "желтое",
+        "мини",
+        "платье"
+      ]
+    },
+    {
+      "id": "abdcde8edf1b5e42",
+      "query": "шелковый топ",
+      "n_rel": 10,
+      "ndcg@10": 0.8643,
+      "hits@10": 8,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 2,
+      "q_tokens": [
+        "шелковый",
+        "топ"
+      ]
+    },
+    {
+      "id": "486e7ce1e7e54f4f",
+      "query": "твидовый жакет",
+      "n_rel": 10,
+      "ndcg@10": 1.0,
+      "hits@10": 10,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "твидовый",
+        "жакет"
+      ]
+    },
+    {
+      "id": "2c0d6f93bc57a81e",
+      "query": "голубой костюм",
+      "n_rel": 10,
+      "ndcg@10": 1.0,
+      "hits@10": 10,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "голубой",
+        "костюм"
+      ]
+    },
+    {
+      "id": "3e1c9e87dcd814db",
+      "query": "кожаные брюки",
+      "n_rel": 4,
+      "ndcg@10": 1.0,
+      "hits@10": 4,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "кожаные",
+        "брюки"
+      ]
+    },
+    {
+      "id": "0c279ee65d524ce2",
+      "query": "золотой браслет",
+      "n_rel": 1,
+      "ndcg@10": 1.0,
+      "hits@10": 1,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "золотой",
+        "браслет"
+      ]
+    },
+    {
+      "id": "25207b49ab3ca20a",
+      "query": "кожаная юбка",
+      "n_rel": 8,
+      "ndcg@10": 1.0,
+      "hits@10": 8,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "кожаная",
+        "юбка"
+      ]
+    },
+    {
+      "id": "cad116965753a96d",
+      "query": "кожаный топ",
+      "n_rel": 1,
+      "ndcg@10": 1.0,
+      "hits@10": 1,
+      "min_rank_rel": 1,
+      "n_rel_outside_top10": 0,
+      "q_tokens": [
+        "кожаный",
+        "топ"
+      ]
+    }
+  ],
+  "interpretation": {
+    "lb_vs_train": "public 0.39746 vs train-all 0.41 — same ballpark; not a broken CSV, a weak retriever",
+    "rank": "last among ~26; top-5 ~0.66 — gap is semantic/morphology + field mix, not format"
+  }
+}

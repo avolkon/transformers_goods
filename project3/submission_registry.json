@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "version": 1,
+      "experiment": "bm25",
+      "canonical": "submissions/bm25/submission.csv",
+      "root_file": "submission_v1.csv",
+      "sha256": "e0337e67ffe56247084e000c11b45a64abe8aebeafefbf14df1523fccc86beae",
+      "baseline_file": "baseline_submission.csv"
+    },
+    {
+      "version": 2,
+      "experiment": "bm25_title3",
+      "canonical": "submissions/bm25_title3/submission.csv",
+      "root_file": "submission_v2.csv",
+      "sha256": "9f5b41bc7aee4ebf436008e3ae49891896aa07c1a2a496416fa948f93b59c640"
+    },
+    {
+      "version": 3,
+      "experiment": "hybrid_e5s",
+      "canonical": "submissions/hybrid_e5s/submission.csv",
+      "root_file": "submission_v3.csv",
+      "sha256": "a94f2787afd0c675d010ff696dd211009a1b864ad2a4e99b386ff35032b3074b"
+    },
+    {
+      "version": 4,
+      "experiment": "bm25f_cvbest",
+      "canonical": "submissions/bm25f_cvbest/submission.csv",
+      "root_file": "submission_v4.csv",
+      "sha256": "39f692a07bb9d2a196dbdec1152e9d1b891f968cc981c64855fe2a38c010b702"
+    }
+  ]
+}

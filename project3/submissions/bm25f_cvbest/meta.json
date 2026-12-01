@@ -1,0 +1,31 @@
+{
+  "experiment": "bm25f_cvbest",
+  "ready_for_kaggle": false,
+  "note": "Prepared after CV; An decides upload. Not copied to submission_vN until approved.",
+  "cv": {
+    "ndcg@10_mean": 0.592878308375392,
+    "ndcg@10_std": 0.1077955227737925,
+    "mrr@10_mean": 0.7546184062850728,
+    "mrr@10_std": 0.10051727049116126,
+    "recall@10_mean": 0.6046991742825075,
+    "recall@10_std": 0.11437542340241393,
+    "map@10_mean": 0.46923496714435864,
+    "map@10_std": 0.11222606551940037
+  },
+  "train_all": {
+    "ndcg@10": 0.5933146639582251,
+    "mrr@10": 0.7553639846743295,
+    "recall@10": 0.604891899288451,
+    "map@10": 0.4696023166610194
+  },
+  "weights": {
+    "title": 2.0,
+    "subject": 2.0,
+    "description": 0.5,
+    "attrs": 1.0
+  },
+  "k1": 1.5,
+  "b": 0.5,
+  "submission_sha256": "39f692a07bb9d2a196dbdec1152e9d1b891f968cc981c64855fe2a38c010b702",
+  "created_utc": "2026-12-01T13:39:36.749046+00:00"
+}

@@ -1,0 +1,30 @@
+[project]
+name = "catalog-ranking"
+version = "0.1.0"
+description = "MEPhI NLP IR — catalog ranking (NDCG@10)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.4",
+    "sentence-transformers>=3.0",
+    "pymorphy3>=2.0",
+    "matplotlib>=3.8",
+    "lightgbm>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]

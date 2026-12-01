@@ -1,0 +1,26 @@
+{
+  "experiment": "bm25_syn_rrf",
+  "version": "0.1.0",
+  "seed": 42,
+  "method": "BM25 lexical+synonyms RRF char_wb(3-5)",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "title_repeat": 3,
+  "candidate_k": 200,
+  "rrf_k": 60,
+  "train_ndcg_at_10_all_queries": 0.372985,
+  "data_summary": {
+    "catalog_rows": 35247,
+    "train_rows": 58,
+    "test_rows": 137,
+    "query_overlap_norm": 0,
+    "relevant_per_query_mean": 7.0,
+    "relevant_per_query_max": 10
+  },
+  "submission_path": "submissions\\bm25_syn_rrf\\submission.csv",
+  "submission_sha256": "d3c93ba9a8991a449b0ee644d066a9e9a3761a1a06f301e3443915e2c15c1f50",
+  "root_copies": {
+    "numbered": "submission_v3.csv"
+  },
+  "created_utc": "2026-12-01T13:18:27.258049+00:00"
+}

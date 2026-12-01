@@ -1,0 +1,32 @@
+{
+  "experiment": "bm25_title3",
+  "version": "0.1.0",
+  "seed": 42,
+  "method": "BM25Okapi",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "title_repeat": 3,
+  "top_k": 10,
+  "doc_fields": [
+    "title",
+    "description",
+    "subject",
+    "category",
+    "color/length/material"
+  ],
+  "train_ndcg_at_10_all_queries": 0.467337,
+  "data_summary": {
+    "catalog_rows": 35247,
+    "train_rows": 58,
+    "test_rows": 137,
+    "query_overlap_norm": 0,
+    "relevant_per_query_mean": 7.0,
+    "relevant_per_query_max": 10
+  },
+  "submission_path": "submissions\\bm25_title3\\submission.csv",
+  "submission_sha256": "9f5b41bc7aee4ebf436008e3ae49891896aa07c1a2a496416fa948f93b59c640",
+  "root_copies": {
+    "numbered": "submission_v2.csv"
+  },
+  "created_utc": "2026-12-01T12:32:05.904514+00:00"
+}
