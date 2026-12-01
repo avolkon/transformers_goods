@@ -31,6 +31,21 @@ def gazetteer_cell_src(project2: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def gazetteer_helpers_cell_src(project2: Path) -> str:
+    """§0b: хелперы gazetteer (хвост patch-файла) — до §2b, для Run All на Kaggle."""
+    path = project2 / "notebooks/patch_colab/02b_gazetteer_cell_ru.py"
+    patch_text = path.read_text(encoding="utf-8")
+    idx = patch_text.index("def _letter_has_size_context")
+    helpers = patch_text[idx:].strip()
+    return (
+        '# @title §0b. Вспомогательные функции gazetteer (strict / canonical)\n'
+        '"""Хелперы из product_ner/gazetteer.py — §2b Gazetteer, weak_table, §9."""\n\n'
+        "_LETTER_CONTEXT = re.compile(r\"(?:размер\\w*|sizes|size|[-–—/(,:])\\s*$\", re.IGNORECASE)\n"
+        '_GRID_SETKA = re.compile(r"(?:размерн\\w*|широк\\w*)\\s+$", re.IGNORECASE)\n\n'
+        + helpers
+    )
+
+
 def token_ner_cell_src(project2: Path) -> str:
     raw = (project2 / "src/product_ner/token_ner.py").read_text(encoding="utf-8")
     lines = raw.splitlines()
@@ -111,7 +126,7 @@ def main() -> None:
             '''
 # @title §0. Импорты (все import ноутбука — только здесь)
 # На Kaggle: справа панель Notebook → Internet → On (иначе %pip не скачает sklearn-crfsuite).
-%pip install -q sklearn-crfsuite seqeval
+%pip install -q "sklearn-crfsuite==0.3.6"
 
 from __future__ import annotations
 
@@ -139,6 +154,8 @@ print("§0 OK | pandas", pd.__version__, "| torch", torch.__version__)
 '''
         )
     )
+
+    cells.append(code(gazetteer_helpers_cell_src(project2)))
 
     cells.append(
         code(
@@ -433,12 +450,24 @@ for label, pat, kind in RISK:
 neg_df = pd.DataFrame(rows).sort_values("карточек", ascending=False)
 display(neg_df)
 
+def materials_v3_from_v2(title, description, materials_v2: list[str]) -> list[str]:
+    """Материалы как в extract(..., canonical=True), без второго полного extract."""
+    title_norm = normalize_text(title)
+    desc_norm = normalize_text(description)
+    text = f"{title_norm} {desc_norm}".strip() if desc_norm else title_norm
+    mats = _fix_leather(text, list(materials_v2))
+    mats = _fix_denim(title_norm, text, mats)
+    return _drop_linen_bag(text, mats)
+
+
 na_k = corpus.str.contains("на коже", regex=False)
+sub = train.loc[na_k, ["title", "description"]]
 fp_v2 = fp_v3 = 0
-for row in train.loc[na_k].itertuples(index=False):
-    if "Кожа" in gaz.extract(row.title, row.description, strict=True, canonical=False).get("materials", []):
+for title, desc in zip(sub["title"], sub["description"], strict=True):
+    mats_v2 = gaz.extract(title, desc, strict=True, canonical=False)["materials"]
+    if "Кожа" in mats_v2:
         fp_v2 += 1
-    if "Кожа" in gaz.extract(row.title, row.description, strict=True, canonical=True).get("materials", []):
+    if "Кожа" in materials_v3_from_v2(title, desc, mats_v2):
         fp_v3 += 1
 print("карточек с подстрокой «на коже»:", int(na_k.sum()))
 print("  материал Кожа при strict v2 (canonical=False):", fp_v2)
@@ -650,18 +679,35 @@ MODES = [
 ]
 
 
+def parse_slot_cell(value: object) -> list[str]:
+    try:
+        items = json.loads(str(value))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"slot cell is not JSON: {value!r}") from exc
+    if not isinstance(items, list) or not all(isinstance(x, str) for x in items):
+        raise ValueError(f"slot cell must be a JSON list of strings: {value!r}")
+    return items
+
+
 def validate_submission(submission: pd.DataFrame, test_df: pd.DataFrame, vocabs: dict) -> None:
     cols = ["id", *SLOTS]
     if list(submission.columns) != cols:
-        raise ValueError(submission.columns)
+        raise ValueError(f"columns must be {cols}; got {list(submission.columns)}")
     if len(submission) != len(test_df):
-        raise ValueError("row count")
+        raise ValueError(f"row count {len(submission)} != test {len(test_df)}")
+    if submission["id"].duplicated().any():
+        raise ValueError("submission has duplicate ids")
+    if set(submission["id"]) != set(test_df["id"]):
+        raise ValueError("submission ids must match test ids")
     for slot in SLOTS:
         allowed = set(vocabs[slot])
         for raw in submission[slot]:
-            items = json.loads(raw)
-            if any(x not in allowed for x in items):
-                raise ValueError(f"unknown in {slot}")
+            items = parse_slot_cell(raw)
+            if len(items) != len(set(items)):
+                raise ValueError(f"duplicate values in {slot}: {items}")
+            unknown = [x for x in items if x not in allowed]
+            if unknown:
+                raise ValueError(f"{slot} values not in vocab: {unknown[:5]}")
 
 
 def predict_test(**kw) -> pd.DataFrame:
